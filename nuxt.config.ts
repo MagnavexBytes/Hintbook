@@ -3,7 +3,8 @@ export default defineNuxtConfig({
   future: {
     compatibilityVersion: 4, // Nuxt 4 принудительно
   },
-  modules: ['@nuxtjs/tailwindcss'],
+  modules: ['@nuxtjs/tailwindcss', '@nuxtjs/color-mode'], 
+  colormode: {classSuffix: ''},
   
   devtools: { enabled: true },
   runtimeConfig: {
