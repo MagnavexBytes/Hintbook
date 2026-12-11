@@ -23,16 +23,20 @@
 }
 
 html.dark {
-  --bg-page: #0f172a;
-  --bg-card: #1e293b;
-  --bg-input: #0f172a;
-  --bg-glass: rgba(30, 41, 59, 0.88);
-  --bg-overlay: rgba(2, 6, 23, 0.65);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: #334155;
-  --accent-color: #60a5fa;
+  --bg-page: #121212;
+  --bg-card: #1c1c1e;
+  --bg-input: #141416;
+  --bg-glass: rgba(28, 28, 30, 0.9);
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border-color: #2e2e32;
+  --accent-color: #e85a4f;
   --danger-bg: rgba(239, 68, 68, 0.15);
+}
+
+html.dark .home-page {
+  filter: brightness(0.85) contrast(1.05);
 }
 
 html.high-contrast {
