@@ -37,25 +37,9 @@ const toggleZoom = () => {
           <h3 class="font-semibold text-sm text-[var(--text-main)]">Авторизация</h3>
         </div>
 
-        <button 
-          @click="toggleTheme" 
-          type="button"
-          class="px-3 py-1.5 rounded-md border border-[var(--border-color)] text-sm font-medium text-[var(--text-main)] hover:opacity-80 transition-all cursor-pointer"
-        >
-          <ClientOnly fallback="Тема">
-            {{ colorMode.value === 'dark' ? 'Светлая' : 'Тёмная' }}
-          </ClientOnly>
-        </button>
+        <AccessibilityMenu />
 
-        <button 
-          @click="toggleZoom" 
-          type="button"
-          :class="isZoomed ? 'border-[#e85a4f] text-[#e85a4f]' : 'border-[var(--border-color)] text-[var(--text-main)]'"
-          class="px-3 py-1.5 rounded-md border text-sm font-medium hover:opacity-80 transition-all cursor-pointer flex items-center gap-1.5"
-        >
-        <span></span>
-        <span>{{ isZoomed ? '120%' : '100%' }}</span>
-        </button>
+
       </div>
 
     </div>

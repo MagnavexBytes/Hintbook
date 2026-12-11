@@ -1,8 +1,9 @@
 <template>
-  <div class="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] font-sans antialiased transition-colors duration-200">
+  <div class="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] antialiased transition-colors duration-200">
     <AppHeader /> 
+    <NuxtPage />
     
-    <NuxtPage /> 
+    <ReadingGuide />
   </div>
 </template>
 
@@ -16,8 +17,9 @@
   --text-main: #0f172a;
   --text-muted: #64748b;
   --border-color: #e2e8f0;
-  --accent-color: #3b82f6;
+  --accent-color: #e85a4f;
   --danger-bg: #fef2f2;
+  --font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 html.dark {
@@ -33,10 +35,42 @@ html.dark {
   --danger-bg: rgba(239, 68, 68, 0.15);
 }
 
+html.high-contrast {
+  --bg-page: #000000 !important;
+  --bg-card: #000000 !important;
+  --bg-input: #000000 !important;
+  --bg-glass: #000000 !important;
+  --bg-overlay: #000000 !important;
+  --text-main: #ffff00 !important;
+  --text-muted: #ffffff !important;
+  --border-color: #ffff00 !important;
+  --danger-bg: #330000 !important;
+}
+
+html.high-contrast .home-page {
+  background-image: none !important;
+}
+html.high-contrast * {
+  box-shadow: none !important;
+}
+
+html.font-serif {
+  --font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+html.font-mono {
+  --font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 body {
   background-color: var(--bg-page);
   color: var(--text-main);
+  font-family: var(--font-family);
   transition: background-color 0.25s ease, color 0.25s ease;
   margin: 0;
+}
+
+html.dark .theme-icon,
+html.high-contrast .theme-icon {
+  filter: invert(1) brightness(1.2);
 }
 </style>
