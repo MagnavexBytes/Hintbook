@@ -1,8 +1,14 @@
 <script setup lang="ts">
 const colorMode = useColorMode()
+const isZoomed = useState('app-zoom', () => false)
 
 const toggleTheme = () => {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
+}
+
+const toggleZoom = () => {
+  isZoomed.value = !isZoomed.value
+  document.documentElement.style.zoom = isZoomed.value ? '1.2' : '1'
 }
 </script>
 
@@ -36,9 +42,19 @@ const toggleTheme = () => {
           type="button"
           class="px-3 py-1.5 rounded-md border border-[var(--border-color)] text-sm font-medium text-[var(--text-main)] hover:opacity-80 transition-all cursor-pointer"
         >
-          <ClientOnly fallback="🌓 Тема">
-            {{ colorMode.value === 'dark' ? '☀️ Светлая' : '🌙 Тёмная' }}
+          <ClientOnly fallback="Тема">
+            {{ colorMode.value === 'dark' ? 'Светлая' : 'Тёмная' }}
           </ClientOnly>
+        </button>
+
+        <button 
+          @click="toggleZoom" 
+          type="button"
+          :class="isZoomed ? 'border-[#e85a4f] text-[#e85a4f]' : 'border-[var(--border-color)] text-[var(--text-main)]'"
+          class="px-3 py-1.5 rounded-md border text-sm font-medium hover:opacity-80 transition-all cursor-pointer flex items-center gap-1.5"
+        >
+        <span></span>
+        <span>{{ isZoomed ? '120%' : '100%' }}</span>
         </button>
       </div>
 
@@ -47,7 +63,6 @@ const toggleTheme = () => {
 </template>
 
 <style scoped>
-/* Инвертируем чёрные PNG-иконки в белые при включении тёмной темы */
 :global(html.dark) .theme-icon {
   filter: invert(1) brightness(0.9);
 }

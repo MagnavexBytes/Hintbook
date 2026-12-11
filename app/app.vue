@@ -7,7 +7,6 @@
 </template>
 
 <style>
-/* Светлая тема (по умолчанию) */
 :root {
   --bg-page: #f8fafc;
   --bg-card: #ffffff;
@@ -21,7 +20,6 @@
   --danger-bg: #fef2f2;
 }
 
-/* Тёмная тема */
 html.dark {
   --bg-page: #0f172a;
   --bg-card: #1e293b;
