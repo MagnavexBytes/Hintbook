@@ -36,7 +36,7 @@
           <div class="article-subpart">
             <div class="article-header flex justify-between items-center">
               <h1 class="text-2xl font-bold tracking-tight">Загрузить новую работу</h1>
-              <img class="icon-small w-8 h-8 brightness-0 invert" src="/icons/document_4941734.png" alt="Doc">
+              <img class="icon-small w-8 h-8 brightness-0" src="/icons/document_4941734.png" alt="Doc">
             </div>
           </div>
         </div>
@@ -128,7 +128,7 @@ const demoFiles = ref([
 </script>
 
 <style scoped>
-:global(html.dark) .theme-icon {
+/* :global(html.dark) .theme-icon {
   filter: invert(1) brightness(0.9);
-}
+} */
 </style>

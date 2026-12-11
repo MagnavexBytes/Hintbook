@@ -2,7 +2,6 @@
   <div class="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] antialiased transition-colors duration-200">
     <AppHeader /> 
     <NuxtPage />
-    
     <ReadingGuide />
   </div>
 </template>
@@ -35,10 +34,6 @@ html.dark {
   --danger-bg: rgba(239, 68, 68, 0.15);
 }
 
-html.dark .home-page {
-  filter: brightness(0.85) contrast(1.05);
-}
-
 html.high-contrast {
   --bg-page: #000000 !important;
   --bg-card: #000000 !important;
@@ -54,6 +49,7 @@ html.high-contrast {
 html.high-contrast .home-page {
   background-image: none !important;
 }
+
 html.high-contrast * {
   box-shadow: none !important;
 }
@@ -61,6 +57,7 @@ html.high-contrast * {
 html.font-serif {
   --font-family: Georgia, Cambria, "Times New Roman", Times, serif;
 }
+
 html.font-mono {
   --font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -73,8 +70,8 @@ body {
   margin: 0;
 }
 
-html.dark .theme-icon,
-html.high-contrast .theme-icon {
+html.dark img.theme-icon,
+html.high-contrast img.theme-icon {
   filter: invert(1) brightness(1.2);
 }
 </style>

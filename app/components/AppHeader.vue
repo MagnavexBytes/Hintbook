@@ -39,6 +39,15 @@ const toggleZoom = () => {
 
         <AccessibilityMenu />
 
+        <button 
+        @click="toggleZoom" 
+        type="button"
+        :class="isZoomed ? 'border-[#e85a4f] text-[#e85a4f]' : 'border-[var(--border-color)] text-[var(--text-main)]'"
+        class="px-3 py-1.5 rounded-md border text-sm font-medium hover:opacity-80 transition-all cursor-pointer flex items-center gap-1.5"
+        >
+        <span></span>
+        <span>{{ isZoomed ? '120%' : '100%' }}</span>
+  </button>
 
       </div>
 
@@ -47,7 +56,7 @@ const toggleZoom = () => {
 </template>
 
 <style scoped>
-:global(html.dark) .theme-icon {
+/* :global(html.dark) .theme-icon {
   filter: invert(1) brightness(0.9);
-}
+} */
 </style>
