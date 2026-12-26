@@ -1,7 +1,13 @@
-import { db } from '../database/db'
-import { works } from '../database/schema'
-import { desc } from 'drizzle-orm'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
 export default defineEventHandler(async () => {
-  return await db.select().from(works).orderBy(desc(works.id))
+  try {
+    const dbFilePath = join(process.cwd(), 'server', 'data', 'works.json')
+    const raw = await readFile(dbFilePath, 'utf-8')
+    return JSON.parse(raw)
+  } catch {
+    // Если файл works.json ещё не создан (не было загрузок) — возвращаем пустой массив
+    return []
+  }
 })

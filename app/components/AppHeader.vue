@@ -22,15 +22,15 @@ const toggleZoom = () => {
       </NuxtLink>
 
       <div class="flex items-center gap-6">
-        <div class="header-part flex items-center gap-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+        <!-- <div class="header-part flex items-center gap-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
           <img class="icon-small theme-icon w-5 h-5" src="/icons/magnification_8396560.png" alt="">
           <span class="text-sm font-medium text-[var(--text-main)]">Навигация</span>
-        </div>
+        </div> -->
 
-        <NuxtLink to="/loadwork" class="header-part flex items-center gap-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+        <!-- <NuxtLink to="/loadwork" class="header-part flex items-center gap-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
           <img class="icon-small theme-icon w-5 h-5" src="/icons/book_4855350.png" alt="">
           <span class="text-sm font-medium text-[var(--text-main)]">Библиотека</span>
-        </NuxtLink>
+        </NuxtLink> -->
 
         <div class="header-part flex items-center gap-2 border-l border-[var(--border-color)] pl-6 cursor-pointer hover:opacity-80 transition-opacity">
           <img class="icon-big theme-icon w-6 h-6" src="/icons/user_4855270.png" alt="User">
@@ -39,7 +39,7 @@ const toggleZoom = () => {
 
         <AccessibilityMenu />
 
-        <button 
+        <!-- <button 
         @click="toggleZoom" 
         type="button"
         :class="isZoomed ? 'border-[#e85a4f] text-[#e85a4f]' : 'border-[var(--border-color)] text-[var(--text-main)]'"
@@ -47,7 +47,7 @@ const toggleZoom = () => {
         >
         <span></span>
         <span>{{ isZoomed ? '120%' : '100%' }}</span>
-  </button>
+  </button> -->
 
       </div>
 

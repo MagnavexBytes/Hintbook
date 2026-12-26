@@ -24,8 +24,12 @@
           </div>
           <div class="nav-submenu">
             <ul class="nav-list space-y-1 text-sm text-[var(--text-muted)] pl-8 list-none">
-              <li class="hover:text-[#e85a4f] cursor-pointer py-1 transition-colors">Ваши публикации</li>
-              <li class="text-[#e85a4f] font-semibold py-1">Загрузить материал</li>
+            <li>
+              <NuxtLink to="/library" class="block hover:text-[#e85a4f] cursor-pointer py-1 transition-colors">
+                Ваши публикации
+              </NuxtLink>
+            </li>
+            <li class="text-[#e85a4f] font-semibold py-1">Загрузить материал</li>
             </ul>
           </div>
         </div>
@@ -36,12 +40,13 @@
           <div class="article-subpart">
             <div class="article-header flex justify-between items-center">
               <h1 class="text-2xl font-bold tracking-tight">Загрузить новую работу</h1>
-              <img class="icon-small w-8 h-8 brightness-0" src="/icons/document_4941734.png" alt="Doc">
+              <img class="icon-small w-8 h-8 brightness-0 invert" src="/icons/document_4941734.png" alt="Doc">
             </div>
           </div>
         </div>
 
-        <div class="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm overflow-hidden p-6 space-y-6 transition-colors">
+        <!-- Форма загрузки -->
+        <form @submit.prevent="uploadWork" class="bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm overflow-hidden p-6 space-y-6 transition-colors">
           <div class="article-part space-y-3">
             <div class="article-subpart">
               <h3 class="article-subheader text-lg font-bold text-[var(--text-main)] border-l-4 border-[#e85a4f] pl-3">Загрузить файл</h3>
@@ -52,12 +57,12 @@
                   <label for="file-input" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[var(--border-color)] rounded-xl cursor-pointer bg-[var(--bg-input)] hover:bg-[#e85a4f]/5 hover:border-[#e85a4f] transition-all group">
                     <div class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
                       <p class="mb-2 text-sm text-[var(--text-muted)] font-medium group-hover:text-[#e85a4f]">
-                        <span v-if="!selectedFileName">Нажмите, чтобы выбрать файл</span>
-                        <span v-else class="text-[#e85a4f] font-bold">Выбран: {{ selectedFileName }}</span>
+                        <span v-if="!selectedFile">Нажмите, чтобы выбрать файл</span>
+                        <span v-else class="text-[#e85a4f] font-bold">Выбран: {{ selectedFile.name }}</span>
                       </p>
                       <p class="text-xs text-[var(--text-muted)] opacity-80">Любые учебные материалы, курсовые, методички</p>
                     </div>
-                    <input type="file" id="file-input" class="hidden" @change="onFileChange" accept="*" />
+                    <input ref="fileInputRef" type="file" id="file-input" class="hidden" @change="onFileChange" accept="*" />
                   </label>
                 </div>
               </div>
@@ -69,41 +74,81 @@
               <h3 class="article-subheader text-lg font-bold text-[var(--text-main)] border-l-4 border-[#e85a4f] pl-3">Задать данные</h3>
             </div>
 
-            <div class="article-subpart grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="space-y-3">
-                <input class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Автор">
-                <input class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Издатель">
-              </div>
-              <div class="space-y-3">
-                <input class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Год выпуска">
-                <input class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Предмет">
+            <div class="article-subpart space-y-3">
+              <input 
+                v-model="form.title" 
+                class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" 
+                type="text" 
+                placeholder="Название работы (например: Конспект по высшей математике)" 
+                required
+              >
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-3">
+                  <input v-model="form.author" class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Автор">
+                  <input v-model="form.publisher" class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Издатель">
+                </div>
+                <div class="space-y-3">
+                  <input v-model="form.year" class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Год выпуска">
+                  <input v-model="form.subject" class="navigation-input w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] border border-[var(--border-color)] focus:outline-none focus:border-[#e85a4f] focus:bg-[var(--bg-card)] transition-all text-sm" type="text" placeholder="Предмет">
+                </div>
               </div>
             </div>
           </div>
 
+          <!-- Статус отправки -->
+          <div v-if="statusMessage" :class="isError ? 'text-red-500 bg-[var(--danger-bg)]' : 'text-emerald-500 bg-emerald-500/10'" class="px-4 py-2.5 rounded-xl text-sm font-medium">
+            {{ statusMessage }}
+          </div>
+
           <div class="pt-4 border-t border-[var(--border-color)]">
-            <button type="button" :disabled="!selectedFileName" class="btn btn-upload w-full bg-[#e85a4f] text-white font-semibold py-3 px-6 rounded-xl hover:bg-[#d64f45] active:scale-[0.99] disabled:bg-[var(--border-color)] disabled:text-[var(--text-muted)] disabled:cursor-not-allowed transition-all shadow-sm">
-              Опубликовать на HintBook
+            <button 
+              type="submit" 
+              :disabled="!selectedFile || !form.title || isUploading" 
+              class="btn btn-upload w-full bg-[#e85a4f] text-white font-semibold py-3 px-6 rounded-xl hover:bg-[#d64f45] active:scale-[0.99] disabled:bg-[var(--border-color)] disabled:text-[var(--text-muted)] disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
+            >
+              {{ isUploading ? 'Загрузка в облако...' : 'Опубликовать на HintBook' }}
             </button>
           </div>
-        </div>
+        </form>
 
+        <!-- Список работ из базы данных -->
         <div class="article-part bg-[var(--bg-card)] rounded-2xl border border-[var(--border-color)] shadow-sm p-6 space-y-4 transition-colors">
-          <div class="article-subpart">
+          <div class="article-subpart flex justify-between items-center">
             <h3 class="article-subheader text-lg font-bold text-[var(--text-main)] border-l-4 border-[#e85a4f] pl-3">Уже загруженные публикации</h3>
+            <span v-if="pending" class="text-xs text-[var(--text-muted)]">Загрузка списка...</span>
           </div>
 
-          <ul class="files-list divide-y divide-[var(--border-color)]">
-            <li v-for="demoFile in demoFiles" :key="demoFile.id" class="file-item py-3.5 flex justify-between items-center gap-4 first:pt-0 last:pb-0">
+          <div v-if="!works || works.length === 0" class="text-sm text-[var(--text-muted)] py-4 text-center">
+            Пока нет загруженных работ. Станьте первым!
+          </div>
+
+          <ul v-else class="files-list divide-y divide-[var(--border-color)]">
+            <li v-for="work in works" :key="work.id" class="file-item py-3.5 flex justify-between items-center gap-4 first:pt-0 last:pb-0">
               <div class="file-info flex flex-col">
-                <strong class="filename text-sm font-semibold text-[var(--text-main)] hover:text-[#e85a4f] cursor-pointer transition-colors">{{ demoFile.filename }}</strong>
+                <a 
+                  :href="work.fileUrl" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="filename text-sm font-semibold text-[var(--text-main)] hover:text-[#e85a4f] cursor-pointer transition-colors"
+                >
+                  {{ work.title || work.fileName || 'Без названия' }}
+                </a>
                 <span class="uploaded-at text-xs text-[var(--text-muted)] mt-0.5">
-                  Загружен: {{ demoFile.date }} • Предмет: {{ demoFile.subject }}
+                  Файл: {{ work.fileName }}
+                  <template v-if="work.author"> • Автор: {{ work.author }}</template>
+                  <template v-if="work.subject"> • Предмет: {{ work.subject }}</template>
                 </span>
               </div>
-              <button type="button" class="btn btn-delete text-xs font-semibold text-red-500 bg-[var(--danger-bg)] hover:opacity-80 px-3 py-1.5 rounded-lg transition-all cursor-pointer">
-                Удалить
-              </button>
+              
+              <a 
+                v-if="work.fileUrl"
+                :href="work.fileUrl" 
+                target="_blank"
+                class="text-xs font-semibold text-[#e85a4f] bg-[#e85a4f]/10 hover:bg-[#e85a4f]/20 px-3 py-1.5 rounded-lg transition-colors"
+              >
+                Скачать
+              </a>
             </li>
           </ul>
         </div>
@@ -112,23 +157,70 @@
   </div>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-const selectedFileName = ref('')
-const onFileChange = (event) => {
-  const files = event.target.files
-  if (files && files.length > 0) { selectedFileName.value = files[0].name }
+
+<script setup lang="ts">
+const selectedFile = ref<File | null>(null)
+const fileInputRef = ref<HTMLInputElement | null>(null)
+const isUploading = ref(false)
+const statusMessage = ref('')
+const isError = ref(false)
+
+const form = reactive({
+  title: '',
+  author: '',
+  publisher: '',
+  year: '',
+  subject: ''
+})
+
+const { data: works, pending, refresh } = await useFetch<any[]>('/api/works', {
+  default: () => []
+})
+
+const onFileChange = (event: Event) => {
+  const target = event.target as HTMLInputElement
+  if (target.files && target.files.length > 0) {
+    selectedFile.value = target.files[0] ?? null
+    statusMessage.value = ''
+  }
 }
 
-const demoFiles = ref([
-  { id: 1, filename: 'Высшая_математика_Лабораторная_2.pdf', date: '25 мая 2026', subject: 'Вышмат' },
-  { id: 2, filename: 'История_конспект_лекций.docx', date: '24 мая 2026', subject: 'История' },
-  { id: 3, filename: 'Физика_Методичка_Расчеты.pdf', date: '20 мая 2026', subject: 'Физика' }
-])
-</script>
+const uploadWork = async () => {
+  if (!selectedFile.value || !form.title) return
 
-<style scoped>
-/* :global(html.dark) .theme-icon {
-  filter: invert(1) brightness(0.9);
-} */
-</style>
+  isUploading.value = true
+  statusMessage.value = ''
+  isError.value = false
+
+  try {
+    const formData = new FormData()
+    formData.append('file', selectedFile.value)
+    formData.append('title', form.title)
+    formData.append('author', form.author)
+    formData.append('publisher', form.publisher)
+    formData.append('year', form.year)
+    formData.append('subject', form.subject)
+
+    await $fetch('/api/upload', {
+      method: 'POST',
+      body: formData
+    })
+
+    selectedFile.value = null
+    if (fileInputRef.value) fileInputRef.value.value = ''
+    form.title = ''
+    form.author = ''
+    form.publisher = ''
+    form.year = ''
+    form.subject = ''
+
+    statusMessage.value = 'Материал успешно загружен в Yandex Cloud и добавлен в базу!'
+    await refresh()
+  } catch (err: any) {
+    isError.value = true
+    statusMessage.value = err?.data?.statusMessage || err?.message || 'Ошибка при загрузке файла на сервер'
+  } finally {
+    isUploading.value = false
+  }
+}
+</script>

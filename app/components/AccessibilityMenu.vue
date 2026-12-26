@@ -92,14 +92,14 @@ const resetAll = () => {
             :class="!isHighContrast && colorMode.value === 'light' ? 'border-[#e85a4f] text-[#e85a4f] font-bold' : 'border-[var(--border-color)] text-[var(--text-main)]'"
             class="py-1.5 px-2 rounded-lg border text-xs cursor-pointer transition-colors"
           >
-            ☀️ Светлая
+            Светлая
           </button>
           <button 
             @click="isHighContrast = false; colorMode.preference = 'dark'; applySettings()"
             :class="!isHighContrast && colorMode.value === 'dark' ? 'border-[#e85a4f] text-[#e85a4f] font-bold' : 'border-[var(--border-color)] text-[var(--text-main)]'"
             class="py-1.5 px-2 rounded-lg border text-xs cursor-pointer transition-colors"
           >
-            🌙 Тёмная
+            Тёмная
           </button>
         </div>
       </div>

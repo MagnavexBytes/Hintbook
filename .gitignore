@@ -15,12 +15,16 @@ node_modules/
 .cache/
 dist/
 
+public/uploads/*
+server/data/works.json
+
 logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+nuxt.config.ts
 
 .DS_Store
 Thumbs.db

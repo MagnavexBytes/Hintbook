@@ -16,7 +16,7 @@
       </div>
       
       <div class="mt-8">
-        <NuxtLink to="/loadwork" class="inline-block bg-[#e85a4f] text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-[#d64f45] hover:shadow-[#e85a4f]/20 hover:shadow-lg transition-all active:scale-95 shadow-md">
+        <NuxtLink to="/library" class="inline-block bg-[#e85a4f] text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-[#d64f45] hover:shadow-[#e85a4f]/20 hover:shadow-lg transition-all active:scale-95 shadow-md">
           Перейти к материалам
         </NuxtLink>
       </div>
